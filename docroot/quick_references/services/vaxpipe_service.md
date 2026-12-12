@@ -239,7 +239,7 @@ Observed end-to-end durations for a 2-chain, 44-residue homo-dimer with all thre
 | Scout (50 / 10 / 5) | ~10 minutes |
 | Reference (200 / 20 / 20) | ~2.5–3 hours |
 
-**Running several jobs at once slows all of them down considerably.** Three concurrent Scout runs on the same cluster took 43–52 minutes each, against ~10 minutes for the same run on its own. The cost is queue latency rather than compute, so expect individual steps to spend time dispatched before they start. Submit large runs with this in mind.
+**Running several jobs at once slows all of them down considerably.** Three concurrent Scout runs on the same cluster took 43–52 minutes each, against ~10 minutes for the same run on its own. A single run already expands to use all the cores available to it, so additional runs compete for the same processors rather than queueing behind one another — three at once is roughly four to five times slower each, and the set finishes no sooner than running them one after another would. Expect individual steps to sit in **Dispatched** for minutes while they wait for a free processor. If your runs are large, submitting them one at a time is usually the better choice.
 
 Duration scales with iterations, mutations and structures per mutation, and with chain length. The figures above are measurements from a development cluster, not guarantees.
 
