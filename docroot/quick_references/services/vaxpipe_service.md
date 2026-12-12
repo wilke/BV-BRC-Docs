@@ -249,7 +249,7 @@ This service wraps the **vaxpipe** pipeline developed by the Schoeder lab ([gith
 
 Two differences are worth knowing if you are comparing against the upstream pipeline:
 
-- Upstream also includes a **PROSS** branch, which intersects a sequence profile built from UniRef30 with Rosetta `FilterScan` results, so that a substitution has to be both *allowed* by the profile and *stabilising* by Rosetta. That branch is **not exposed by this service** — only the ESM, ProteinMPNN and interface-design branches are. The three branches offered here propose candidates and price them; they do not apply PROSS's two-filter conjunction.
+- Upstream also runs **PROSS**, a separate design protocol that combines a sequence profile built from UniRef30 with Rosetta `FilterScan`, so that a substitution has to be both *allowed* by the profile and *stabilising* by Rosetta. PROSS is **not exposed by this service** — only the ESM, ProteinMPNN and interface-design branches are. Note that upstream runs PROSS *alongside* those branches rather than on top of them: neither reads the other's output. Its absence here means PROSS's own results are not produced, not that the three branches are missing a filter they would otherwise have.
 - **Structures per mutation**, **Seed offset**, **Relax seed** and **Control seed** are form controls added by this service. Upstream fixes the structure count at 20 and does not expose seeds.
 
 All Rosetta steps run inside the RosettaCommons Rosetta container under an academic licence.
