@@ -200,15 +200,35 @@ The input structure with the top substitutions of the selected branch marked on 
 
 ## Interpreting the results
 
-**ΔREU is a design-versus-wild-type comparison in Rosetta Energy Units.** It is *not* a ΔΔG and is *not* comparable across different input structures. **Negative values indicate a more stable design**; use the numbers to rank candidates against each other, not as absolute predictions.
+### What ΔREU measures
 
-Three things are worth knowing when reading the tables:
+**ΔREU is a design-versus-wild-type comparison in Rosetta Energy Units.** It is *not* a ΔΔG and is *not* comparable across different input structures. Lower energy means more stable, so a negative ΔREU is a design scoring better than the relaxed wild type.
+
+More precisely, it is **the energetic cost of forcing a given substitution**. The control arm returns the relaxed wild-type pose essentially unchanged, while the design arm threads in the mutation and rebuilds around it — so ΔREU answers "what did this mutation cost?", not "which of two optimised states is better?".
+
+### Expect most candidates to score positive
+
+This surprises people, so it is worth stating plainly. On the `3ft7` benchmark — 180 scored candidates, three replicates × three branches × twenty mutations — **only 4 had a negative median ΔREU**. Typical medians were around +10 REU for ESM and ProteinMPNN and +18 for interface design.
+
+That is a property of the measurement, not a sign that the run went wrong:
+
+- The wild type has been **relaxed into a minimum of the same energy function** used to judge the designs, so any forced change starts at a disadvantage.
+- **ESM and ProteinMPNN rank residues by sequence likelihood**, which is a different objective from structural stability. They propose what is plausible in natural sequences; Rosetta then prices it.
+
+So read the energy column as a **cost to be minimised, not a stability prediction to be confirmed**. The interesting candidates sit near zero — a substitution costing 0.5 REU that three branches proposed is a far better lead than one costing 40 REU, and neither is evidence of improved stability on its own.
+
+### Reading the tables
+
+Four things are worth knowing:
 
 - **Counts have a ceiling, so `Branches` is the better signal.** A substitution carried by *every* design scores exactly the iteration count — 200 of 200 on the Reference preset. The ESM and ProteinMPNN branches both produce a number of these saturated substitutions, so the top of the table is often a group tied at the maximum, ordered arbitrarily among themselves. Raising **Iterations** moves the ceiling rather than breaking the tie. How many branches proposed a substitution is the more reliable evidence.
 - **Positions are sequence indices**, not PDB residue numbers. The Structure section gives the mapping for the substitutions it marks.
 - **Agreement is about position and identity**, so the same position may appear several times with different substitutions — look at the position as well as the individual change.
+- **The two signals are independent, which is the point.** `Branches` comes from the design methods, ΔREU from Rosetta's energy function. A candidate that several branches propose *and* that costs little energy has support from two directions; a candidate strong on one axis alone has not.
 
-These rankings are a shortlist for experimental testing, not a prediction of experimental outcome.
+**These rankings are a shortlist for experimental testing, not a prediction of experimental outcome.** The service narrows a design space to a testable handful; it does not tell you which substitutions will stabilise the antigen at the bench.
+
+The figures in this section come from one 44-residue homo-dimer. They describe what the output typically looks like, not a guarantee for every antigen — and whether a given cost is acceptable for your target is a judgement for you, not a threshold the service applies.
 
 ## Run times
 
@@ -229,7 +249,7 @@ This service wraps the **vaxpipe** pipeline developed by the Schoeder lab ([gith
 
 Two differences are worth knowing if you are comparing against the upstream pipeline:
 
-- Upstream also includes a **PROSS** branch, which intersects a sequence profile built from UniRef30 with Rosetta `FilterScan` results. That branch is **not exposed by this service** — only the ESM, ProteinMPNN and interface-design branches are.
+- Upstream also includes a **PROSS** branch, which intersects a sequence profile built from UniRef30 with Rosetta `FilterScan` results, so that a substitution has to be both *allowed* by the profile and *stabilising* by Rosetta. That branch is **not exposed by this service** — only the ESM, ProteinMPNN and interface-design branches are. The three branches offered here propose candidates and price them; they do not apply PROSS's two-filter conjunction.
 - **Structures per mutation**, **Seed offset**, **Relax seed** and **Control seed** are form controls added by this service. Upstream fixes the structure count at 20 and does not expose seeds.
 
 All Rosetta steps run inside the RosettaCommons Rosetta container under an academic licence.
