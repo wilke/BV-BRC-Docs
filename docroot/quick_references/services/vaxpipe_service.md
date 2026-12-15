@@ -131,7 +131,7 @@ The name of the result folder created inside the Output Folder.
 
 ### Licence acknowledgement
 
-Vaxpipe runs Rosetta under a **RosettaCommons academic licence**. The image is not distributed; the software is reached as a service. The acknowledgement must be ticked before the run can be submitted.
+Vaxpipe runs Rosetta under a **[RosettaCommons academic licence](https://github.com/RosettaCommons/rosetta/blob/main/LICENSE.md)**. The image is not distributed; the software is reached as a service. The acknowledgement must be ticked before the run can be submitted.
 
 Once all five steps are complete, **Submit mutations** launches the run and opens its run page.
 
@@ -252,7 +252,7 @@ Two differences are worth knowing if you are comparing against the upstream pipe
 - Upstream also runs **PROSS**, a separate design protocol that combines a sequence profile built from UniRef30 with Rosetta `FilterScan`, so that a substitution has to be both *allowed* by the profile and *stabilising* by Rosetta. PROSS is **not exposed by this service** — only the ESM, ProteinMPNN and interface-design branches are. Note that upstream runs PROSS *alongside* those branches rather than on top of them: neither reads the other's output. Its absence here means PROSS's own results are not produced, not that the three branches are missing a filter they would otherwise have.
 - **Structures per mutation**, **Seed offset**, **Relax seed** and **Control seed** are form controls added by this service. Upstream fixes the structure count at 20 and does not expose seeds.
 
-All Rosetta steps run inside the RosettaCommons Rosetta container under an academic licence.
+All Rosetta steps run inside the RosettaCommons Rosetta container under an [academic licence](https://github.com/RosettaCommons/rosetta/blob/main/LICENSE.md).
 
 ## References
 
