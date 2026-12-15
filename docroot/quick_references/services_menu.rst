@@ -50,6 +50,7 @@ Protein Tools Services
    services/predict_structure_api.md
    services/stabilinnator_service.md
    services/stabilinnator_api.md
+   services/vaxpipe_service.md
 
 
 Metagenomics Services
